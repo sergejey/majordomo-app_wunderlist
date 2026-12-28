@@ -10,12 +10,12 @@
 <thead>
 <tr>
  <th>
- <a href="?sortby_wunderlists=TITLE&save_qry=1">TITLE</a><nobr>
+ <a href="?sortby_wunderlists=TITLE&save_qry=1"><#LANG_TITLE#></a><nobr>
  [#if SORTBY="TITLE"#](+)[#endif#]
  [#if SORTBY="TITLE DESC"#](-)[#endif#]</nobr>
  </th>
  <th>
- LINKED_OBJECT
+ <#LANG_LINKED_OBJECT#>
  </th>
 <td>&nbsp;</td>
 </tr>
@@ -51,7 +51,7 @@
 <!-- / search results (list) -->
 [#else RESULT#]
 <p>
-<font color="red">No records found.</font>
+<font color="red"><#LANG_NO_RECORDS_FOUND#></font>
 </p>
 [#endif RESULT#]
 <!-- / results -->

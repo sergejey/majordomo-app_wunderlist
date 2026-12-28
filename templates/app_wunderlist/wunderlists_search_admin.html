@@ -51,7 +51,7 @@
   <div style="width:120px">
   [#if "<#ACTION#>"=="admin"#]
    <a href="?view_mode=edit_wunderlists&id=[#ID#]" class="btn btn-default" title="<#LANG_EDIT#>"><i class="glyphicon glyphicon-pencil"></i></a>
-    <a href="?view_mode=delete_wunderlists&id=[#ID#]" onClick="return confirm('Are you sure?')" class="btn btn-default" title="Delete"><i class="glyphicon glyphicon-remove"></i></a>
+    <a href="?view_mode=delete_wunderlists&id=[#ID#]" onClick="return confirm('<#LANG_ARE_YOU_SURE#>')" class="btn btn-default" title="<#LANG_DELETE#>"><i class="glyphicon glyphicon-remove"></i></a>
   [#endif ACTION#]
   </div>
  </td>
@@ -64,12 +64,12 @@
 </form>
 
 <p>
- <a href="#" onClick="$('#help').toggle()">Advanced usage</a>
+ <a href="#" onClick="$('#help').toggle()"><#LANG_APP_WUNDERLIST_ADVANCED_USAGE#></a>
 </p>
 
 <div id='help' style="display:none">
 <p>
-Use following code to update data automatically:
+<#LANG_APP_WUNDERLIST_HELP_UPDATE#>
 <pre>
 include_once(DIR_MODULES.'app_wunderlist/app_wunderlist.class.php');
 $wunderlist=new app_wunderlist();
@@ -77,7 +77,7 @@ $wunderlist-&gt;refreshAll();
 </pre>
 </p>
 <p>
-Read tasks for today (example for user 'User1'):
+<#LANG_APP_WUNDERLIST_HELP_READ_TODAY#>
 <pre>
  $data=explode("\n", getGlobal('User1.WunderlistTasksToday'));
  $total=count($data);
@@ -88,7 +88,7 @@ Read tasks for today (example for user 'User1'):
 </p>
 
 <p>
-Read tasks for specific list (list 'Work' for user 'User1'):
+<#LANG_APP_WUNDERLIST_HELP_READ_LIST#>
 <pre>
  $list_name='Work';
  $data=unserialize(getGlobal('User1.WunderlistTasks'));
@@ -101,28 +101,28 @@ Read tasks for specific list (list 'Work' for user 'User1'):
 </p>
 
 <p>
-Add task:
+<#LANG_APP_WUNDERLIST_HELP_ADD_TASK#>
 <pre>
 include_once(DIR_MODULES.'app_wunderlist/app_wunderlist.class.php');
 $wunderlist=new app_wunderlist();
 $wunderlist-&gt;addTask("New task");
-//$wunderlist-&gt;addTask("New task", "Work"); // to the list "Work"
-//$wunderlist-&gt;addTask("New task", "Work", "Tasks of user1"); // for the specific user
-//$wunderlist-&gt;addTask("New task", "Work", "Tasks of user1", time()+24*60*60); //due tomorrow
+//$wunderlist-&gt;addTask("New task", "Work"); <#LANG_APP_WUNDERLIST_HELP_COMMENT_LIST#>
+//$wunderlist-&gt;addTask("New task", "Work", "Tasks of user1"); <#LANG_APP_WUNDERLIST_HELP_COMMENT_USER#>
+//$wunderlist-&gt;addTask("New task", "Work", "Tasks of user1", time()+24*60*60); <#LANG_APP_WUNDERLIST_HELP_COMMENT_DUE#>
 </pre>
-HTTP request:
+<#LANG_APP_WUNDERLIST_HELP_HTTP_REQUEST#>
 <pre>http://IP/popup/app_wunderlist.html?op=add&title=TaskTitle</pre>
 </p>
 
 <p>
-Set as complete:
+<#LANG_APP_WUNDERLIST_HELP_SET_COMPLETE#>
 <pre>
 include_once(DIR_MODULES.'app_wunderlist/app_wunderlist.class.php');
 $wunderlist=new app_wunderlist();
 $wunderlist-&gt;completeTask("New task");
-//$wunderlist-&gt;completeTask("New task", "Tasks of user1"); // for the specific user
+//$wunderlist-&gt;completeTask("New task", "Tasks of user1"); <#LANG_APP_WUNDERLIST_HELP_COMMENT_USER#>
 </pre>
-HTTP request:
+<#LANG_APP_WUNDERLIST_HELP_HTTP_REQUEST#>
 <pre>http://IP/popup/app_wunderlist.html?op=complete&title=TaskTitle</pre>
 </p>
 </div>
@@ -131,7 +131,7 @@ HTTP request:
 <!-- / search results (list) -->
 [#else RESULT#]
 <p>
-<font color="red">No records found.</font>
+<font color="red"><#LANG_NO_RECORDS_FOUND#></font>
 </p>
 [#endif RESULT#]
 <!-- / results -->
