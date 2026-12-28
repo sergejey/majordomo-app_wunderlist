@@ -2,7 +2,7 @@
 <!-- Table 'wunderlists' edit -->
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 [#if OK#]
-<div class="alert alert-success"><#LANG_STRING_SUCCESS#></div>
+<div class="alert alert-success"><#LANG_DATA_SAVED#></div>
 [#endif OK#]
 [#if ERR#]
 <div class="alert alert-error"><#LANG_FILLOUT_REQURED#></div>
@@ -20,11 +20,11 @@
 <!-- TOKEN (varchar) -->
 <div class="form-group">
  <label class="col-lg-3 control-label"[#if ERR_TOKEN#] style="color:red;font-weight:bold"[#endif#]>
- TOKEN:
+ <#LANG_APP_WUNDERLIST_TOKEN#>
  </label>
  <div class="col-lg-4">
  <input type="text" name="token" class="form-control" value="[#TOKEN#]">
- <a href="https://www.wunderlist.com/oauth/authorize?client_id=<#WUNDERLIST_CLIENT_ID#>&redirect_uri=<#REDIRECT_URL#>&state=RANDOM" target=_blank class="btn btn-default">Get token</a></div>
+ <a href="https://www.wunderlist.com/oauth/authorize?client_id=<#WUNDERLIST_CLIENT_ID#>&redirect_uri=<#REDIRECT_URL#>&state=RANDOM" target=_blank class="btn btn-default"><#LANG_APP_WUNDERLIST_GET_TOKEN#></a></div>
  
 </div>
 [#endif ID#]
@@ -39,9 +39,9 @@
 <div class="form-group">
         <div class="col-lg-offset-3 col-lg-4">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?" class="btn btn-default "><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">
